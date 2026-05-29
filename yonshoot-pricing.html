@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YONSHOOT — Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Fraunces:ital,opsz,wght@1,9..144,200;1,9..144,400;0,9..144,300&family=Barlow+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --void:#08080B;
+  --deep:#0F0E15;
+  --surface:#110F1C;
+  --lifted:#1A1630;
+  --cream:#EDE8DB;
+  --cdim:rgba(237,232,219,0.5);
+  --cfaint:rgba(237,232,219,0.07);
+  --am:#8931A2;
+  --am-glow:rgba(137,49,162,0.15);
+  --am-dim:rgba(137,49,162,0.35);
+  --cr:#BE0000;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--void);
+  color:var(--cream);
+  font-family:'Barlow Condensed',sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* GRAIN */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9000;
+}
+
+/* ─── LANG TOGGLE ─── */
+.lang-bar{
+  position:fixed;top:0;left:0;right:0;
+  z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 40px;
+  background:linear-gradient(to bottom,rgba(8,8,11,0.98) 60%,transparent);
+  backdrop-filter:blur(4px);
+}
+
+.logo{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;font-size:13px;
+  letter-spacing:0.22em;
+  color:var(--cream);
+  display:flex;align-items:center;gap:12px;
+}
+
+.logo-icon{
+  font-size:20px;
+  color:var(--am);
+  transform:rotate(90deg);
+  display:block;
+  filter:drop-shadow(0 0 10px rgba(137,49,162,0.8));
+  line-height:1;
+}
+
+.lang-toggle{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--am-dim);
+  overflow:hidden;
+}
+
+.lang-btn{
+  background:none;border:none;
+  padding:8px 18px;
+  font-family:'Unbounded',sans-serif;
+  font-size:9px;letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--cdim);
+  cursor:pointer;
+  transition:background 0.3s,color 0.3s;
+}
+
+.lang-btn.active{
+  background:var(--am);
+  color:var(--cream);
+}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-left{
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:120px 48px 80px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-right{
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-right-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 90% at 80% 50%, rgba(137,49,162,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 20%, rgba(137,49,162,0.06) 0%, transparent 50%),
+    linear-gradient(to right, var(--void) 0%, transparent 40%);
+}
+
+.hero-watermark{
+  position:absolute;
+  right:-10%;top:50%;
+  transform:translateY(-50%) rotate(90deg);
+  font-size:clamp(180px,22vw,360px);
+  color:var(--am);
+  opacity:0.055;
+  font-weight:900;
+  pointer-events:none;
+  line-height:1;
+  user-select:none;
+}
+
+.hero-tag{
+  font-size:10px;
+  letter-spacing:0.4em;
+  text-transform:uppercase;
+  color:var(--am);
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:14px;
+  animation:up 1s ease 0.1s both;
+}
+
+.hero-tag::before{content:'';width:28px;height:1px;background:var(--am);}
+
+.hero-h1{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;
+  font-size:clamp(40px,5.5vw,80px);
+  line-height:0.9;
+  letter-spacing:-0.03em;
+  color:var(--cream);
+  animation:up 1s ease 0.2s both;
+  margin-bottom:8px;
+}
+
+.hero-h1-italic{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-weight:200;
+  color:var(--am);
+  font-size:0.82em;
+  display:block;
+}
+
+.hero-sub{
+  margin-top:28px;
+  font-size:14px;color:var(--cdim);
+  max-width:420px;line-height:1.7;
+  animation:up 1s ease 0.35s both;
+}
+
+.hero-scroll-hint{
+  margin-top:52px;
+  font-size:10px;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--cdim);
+  display:flex;align-items:center;gap:12px;
+  animation:up 1s ease 0.5s both;
+}
+
+.scroll-pip{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom, var(--am), transparent);
+  animation:pip 2s ease-in-out infinite;
+}
+
+@keyframes pip{0%,100%{opacity:.3;height:28px}50%{opacity:1;height:48px}}
+
+/* ─── CAT NAV ─── */
+.cat-nav{
+  position:sticky;top:56px;
+  z-index:100;
+  background:rgba(8,8,11,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--cfaint);
+  display:flex;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.cat-nav::-webkit-scrollbar{display:none;}
+
+.cat-btn{
+  background:none;border:none;
+  padding:0 32px;
+  height:52px;
+  font-family:'Unbounded',sans-serif;
+  font-size:9px;letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--cdim);
+  cursor:pointer;
+  white-space:nowrap;
+  position:relative;
+  transition:color 0.3s;
+  flex-shrink:0;
+}
+
+.cat-btn::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--am);
+  transform:scaleX(0);
+  transition:transform 0.35s ease;
+}
+
+.cat-btn.active{color:var(--cream);}
+.cat-btn.active::after{transform:scaleX(1);}
+
+/* ─── PANELS ─── */
+.panels{position:relative;min-height:80vh;}
+
+.panel{
+  display:none;
+  animation:panelIn 0.5s ease both;
+}
+
+.panel.active{display:block;}
+
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+/* ─── PANEL HERO (per category) ─── */
+.panel-head{
+  padding:80px 48px 0;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:end;
+  gap:32px;
+  margin-bottom:64px;
+  position:relative;
+  overflow:hidden;
+}
+
+.panel-head::before{
+  content:'';
+  position:absolute;
+  top:0;right:0;bottom:0;left:0;
+  background:radial-gradient(ellipse 60% 100% at 90% 0%, var(--am-glow), transparent 60%);
+  pointer-events:none;
+}
+
+.panel-eyebrow{
+  font-size:10px;letter-spacing:0.35em;
+  text-transform:uppercase;color:var(--am);
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+
+.panel-eyebrow::before{content:'';width:24px;height:1px;background:var(--am);}
+
+.panel-title{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;
+  font-size:clamp(36px,5vw,72px);
+  line-height:0.9;
+  letter-spacing:-0.025em;
+  color:var(--cream);
+}
+
+.panel-title em{
+  font-family:'Fraunces',serif;
+  font-style:italic;font-weight:200;
+  color:var(--am);
+  font-size:0.85em;
+}
+
+.panel-desc{
+  font-size:13px;color:var(--cdim);
+  max-width:400px;line-height:1.7;
+  margin-top:20px;
+}
+
+.panel-num{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;
+  font-size:clamp(80px,12vw,160px);
+  color:var(--cfaint);
+  line-height:1;
+  user-select:none;
+  flex-shrink:0;
+}
+
+/* ─── PLANS LAYOUT — horizontal scroll cards ─── */
+.plans-scroll{
+  padding:0 48px 80px;
+  display:grid;
+  gap:2px;
+}
+
+/* brand: 3 col */
+.plans-scroll.cols-3{grid-template-columns:repeat(3,1fr);}
+/* urbano: 3 col */
+.plans-scroll.cols-3u{grid-template-columns:repeat(3,1fr);}
+/* wedding: 2+2 */
+.plans-scroll.cols-wedding{
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+}
+.plans-scroll.cols-wedding .plan-full{grid-column:1/-1;}
+
+/* ─── PLAN CARD ─── */
+.pcard{
+  background:var(--surface);
+  padding:44px 36px;
+  position:relative;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:background 0.4s;
+  cursor:default;
+}
+
+.pcard:hover{background:#130F1E;}
+
+/* top accent line */
+.pcard::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right, var(--am), transparent);
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.pcard:hover::before,.pcard.highlighted::before{opacity:1;}
+
+.pcard.highlighted{background:var(--lifted);}
+
+/* watermark glyph inside card */
+.pcard-glyph{
+  position:absolute;
+  right:-16px;bottom:-24px;
+  font-size:120px;
+  color:var(--am);opacity:0.04;
+  transform:rotate(90deg);
+  pointer-events:none;
+  line-height:1;
+  font-weight:900;
+  transition:opacity 0.4s;
+}
+.pcard:hover .pcard-glyph{opacity:0.07;}
+
+.pcard-badge{
+  position:absolute;top:20px;right:20px;
+  font-size:8px;letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--am);
+  padding:5px 10px;
+  border:1px solid var(--am-dim);
+  font-family:'Unbounded',sans-serif;
+}
+
+.pcard-cat{
+  font-size:9px;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--am);
+  margin-bottom:10px;
+}
+
+.pcard-name{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;font-size:15px;
+  letter-spacing:0.08em;
+  color:var(--cream);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+.pcard-tagline{
+  font-family:'Fraunces',serif;
+  font-style:italic;font-weight:400;
+  font-size:14px;color:var(--am);
+  margin-bottom:32px;
+}
+
+.pcard-price{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;
+  font-size:clamp(40px,4.5vw,60px);
+  color:var(--cream);
+  line-height:1;
+  margin-bottom:4px;
+}
+
+.pcard-note{
+  font-size:11px;color:var(--cdim);
+  letter-spacing:0.1em;
+  margin-bottom:36px;
+}
+
+.pcard-line{
+  width:100%;height:1px;
+  background:var(--cfaint);
+  margin-bottom:28px;
+}
+
+.pcard-features{
+  list-style:none;
+  display:flex;flex-direction:column;
+  gap:11px;
+  flex:1;
+  margin-bottom:36px;
+}
+
+.pcard-features li{
+  font-size:13px;color:var(--cdim);
+  display:flex;align-items:flex-start;gap:12px;
+  line-height:1.4;
+}
+
+.pcard-features li::before{
+  content:'—';
+  color:var(--am);font-size:10px;
+  flex-shrink:0;margin-top:2px;
+}
+
+.pcard-features li strong{color:var(--cream);font-weight:600;}
+
+.pcard-cta{
+  display:block;text-align:center;
+  padding:14px;
+  font-size:9px;letter-spacing:0.3em;
+  text-transform:uppercase;
+  font-family:'Unbounded',sans-serif;font-weight:700;
+  text-decoration:none;
+  border:1px solid var(--am-dim);
+  color:var(--cream);
+  transition:background 0.3s,border-color 0.3s;
+  margin-top:auto;
+}
+
+.pcard-cta:hover,.pcard.highlighted .pcard-cta{
+  background:var(--am-glow);
+  border-color:var(--am);
+}
+
+/* ─── URBANO VARIANT ─── */
+.pcard.urbano{
+  background:transparent;
+  border:1px solid var(--cfaint);
+}
+.pcard.urbano:hover{background:rgba(137,49,162,0.04);border-color:var(--am-dim);}
+
+.urbano-letter{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;font-size:80px;
+  color:var(--cfaint);
+  line-height:1;margin-bottom:16px;
+  transition:color 0.3s;
+}
+.pcard.urbano:hover .urbano-letter{color:rgba(137,49,162,0.12);}
+
+/* ─── WEDDING VARIANT ─── */
+.pcard.wedding-sig{
+  background:var(--lifted);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  padding:52px 48px;
+}
+
+.pcard.wedding-sig::before{opacity:1;}
+.pcard.wedding-sig .pcard-glyph{opacity:0.06;font-size:180px;}
+
+/* ─── ADD-ONS PANEL ─── */
+.addons-wrap{padding:0 48px 80px;}
+
+.addon-group-title{
+  font-size:10px;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--am);
+  margin-bottom:16px;margin-top:40px;
+  display:flex;align-items:center;gap:12px;
+}
+.addon-group-title::after{content:'';flex:1;height:1px;background:var(--am-dim);}
+
+.addon-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+  background:var(--cfaint);
+}
+
+.addon-cell{
+  background:var(--surface);
+  padding:24px 22px;
+  transition:background 0.3s;
+}
+.addon-cell:hover{background:#130F1E;}
+
+.addon-label{
+  font-size:12px;color:var(--cdim);
+  line-height:1.5;margin-bottom:12px;
+  letter-spacing:0.03em;
+}
+
+.addon-price{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;font-size:24px;
+  color:var(--cream);line-height:1;
+}
+
+.addon-sub{
+  font-size:10px;color:var(--am);
+  margin-top:5px;letter-spacing:0.05em;
+}
+
+/* ─── POLICIES ─── */
+.policies-wrap{padding:0 48px 80px;}
+
+.policy-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+}
+
+.policy-block{}
+
+.policy-title{
+  font-family:'Unbounded',sans-serif;
+  font-size:10px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cream);
+  margin-bottom:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--am-dim);
+}
+
+.policy-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+
+.policy-list li{
+  font-size:13px;color:var(--cdim);
+  line-height:1.6;
+  padding-left:14px;position:relative;
+}
+.policy-list li::before{
+  content:'·';position:absolute;left:0;
+  color:var(--am);font-size:18px;line-height:1.1;
+}
+
+/* ─── NOTE BOX ─── */
+.note-box{
+  margin:0 48px 32px;
+  padding:22px 28px;
+  background:var(--am-glow);
+  border-left:2px solid var(--am);
+  font-size:13px;color:var(--cdim);
+  line-height:1.7;
+}
+.note-box strong{color:var(--cream);}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:56px 48px 36px;
+  border-top:1px solid var(--cfaint);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;gap:24px;
+}
+
+.footer-logo{
+  font-family:'Unbounded',sans-serif;
+  font-weight:900;font-size:16px;
+  letter-spacing:0.2em;color:var(--cream);
+  margin-bottom:6px;
+}
+.footer-tagline{
+  font-family:'Fraunces',serif;
+  font-style:italic;font-size:13px;color:var(--am);
+}
+
+.footer-center{text-align:center;}
+.footer-mark{font-size:11px;letter-spacing:0.3em;color:rgba(137,49,162,0.3);display:block;margin-bottom:4px;}
+.footer-sig{font-family:'Fraunces',serif;font-style:italic;font-size:12px;color:rgba(237,232,219,0.2);}
+
+.footer-right{text-align:right;font-size:12px;color:var(--cdim);line-height:1.9;}
+.footer-right a{color:var(--am);text-decoration:none;}
+
+/* ─── ANIM ─── */
+@keyframes up{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-right{height:200px;}
+  .hero-left{padding:100px 24px 56px;}
+  .lang-bar{padding:16px 24px;}
+  .cat-btn{padding:0 20px;}
+  .panel-head{padding:60px 24px 0;grid-template-columns:1fr;}
+  .panel-num{display:none;}
+  .plans-scroll{padding:0 24px 60px;}
+  .plans-scroll.cols-3,.plans-scroll.cols-3u{grid-template-columns:1fr;}
+  .plans-scroll.cols-wedding{grid-template-columns:1fr;}
+  .pcard.wedding-sig{grid-template-columns:1fr;}
+  .addon-grid{grid-template-columns:1fr 1fr;}
+  .policy-grid{grid-template-columns:1fr;}
+  .addons-wrap,.policies-wrap,.note-box{padding-left:24px;padding-right:24px;}
+  footer{padding:40px 24px 28px;flex-direction:column;align-items:flex-start;}
+  .footer-center,.footer-right{text-align:left;}
+}
+
+@media(max-width:540px){
+  .addon-grid{grid-template-columns:1fr;}
+  .hero-h1{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG + NAV -->
+<div class="lang-bar">
+  <div class="logo">
+    <span class="logo-icon">永</span>
+    YONSHOOT
+  </div>
+  <div style="display:flex;align-items:center;gap:20px;">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag" data-en="Services & Pricing — 2026" data-es="Servicios & Precios — 2026">Services & Pricing — 2026</div>
+    <h1 class="hero-h1">
+      Every frame<br>
+      <em class="hero-h1-italic" data-en="is a story." data-es="es una historia.">is a story.</em>
+      worth keeping.
+    </h1>
+    <p class="hero-sub" data-en="Cinematic. Editorial. Documentary. YONSHOOT captures the narratives that live beyond the moment — for brands, people, and the love stories worth remembering." data-es="Cinematográfico. Editorial. Documental. YONSHOOT captura las narrativas que viven más allá del momento — para marcas, personas, e historias de amor que merecen ser recordadas.">Cinematic. Editorial. Documentary. YONSHOOT captures the narratives that live beyond the moment — for brands, people, and the love stories worth remembering.</p>
+    <div class="hero-scroll-hint">
+      <div class="scroll-pip"></div>
+      <span data-en="Choose your service below" data-es="Elige tu servicio abajo">Choose your service below</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-watermark">永</div>
+  </div>
+</section>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav">
+  <button class="cat-btn active" onclick="showPanel('brand')" data-en="Brand Content" data-es="Contenido de Marca">Brand Content</button>
+  <button class="cat-btn" onclick="showPanel('urbano')" data-en="Urbano Stories" data-es="Urbano Stories">Urbano Stories</button>
+  <button class="cat-btn" onclick="showPanel('wedding')" data-en="Wedding & Celebration" data-es="Bodas & Celebración">Wedding & Celebration</button>
+  <button class="cat-btn" onclick="showPanel('addons')" data-en="Add-ons" data-es="Extras">Add-ons</button>
+  <button class="cat-btn" onclick="showPanel('policies')" data-en="Policies" data-es="Políticas">Policies</button>
+</nav>
+
+<!-- PANELS -->
+<div class="panels">
+
+  <!-- ─── BRAND ─── -->
+  <div class="panel active" id="panel-brand">
+    <div class="panel-head">
+      <div>
+        <div class="panel-eyebrow"><span data-en="01 — Brand Content" data-es="01 — Contenido de Marca">01 — Brand Content</span></div>
+        <div class="panel-title" data-en="Your brand,<br><em>told visually.</em>" data-es="Tu marca,<br><em>contada visualmente.</em>">Your brand,<br><em>told visually.</em></div>
+        <p class="panel-desc" data-en="For entrepreneurs, personal brands, restaurants, creators & small businesses ready to show up with intention. Every session includes creative direction — not just a camera." data-es="Para emprendedoras, marcas personales, restaurantes, creadores y negocios listos para mostrarse con intención. Cada sesión incluye dirección creativa — no solo una cámara.">For entrepreneurs, personal brands, restaurants, creators & small businesses ready to show up with intention. Every session includes creative direction — not just a camera.</p>
+      </div>
+      <div class="panel-num">01</div>
+    </div>
+
+    <div class="plans-scroll cols-3">
+
+      <div class="pcard">
+        <div class="pcard-glyph">永</div>
+        <div class="pcard-cat" data-en="Single session" data-es="Sesión única">Single session</div>
+        <div class="pcard-name">Brand Start</div>
+        <div class="pcard-tagline" data-en="Your first chapter." data-es="Tu primer capítulo.">Your first chapter.</div>
+        <div class="pcard-price">$250</div>
+        <div class="pcard-note" data-en="One-time session" data-es="Sesión única">One-time session</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong data-en="2-hour" data-es="2 horas">2-hour</strong> <span data-en="on-location session" data-es="sesión en locación">on-location session</span></li>
+          <li><strong>8</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li><strong>2 reels</strong> <span data-en="(15–30 sec each)" data-es="(15–30 seg cada uno)">(15–30 sec each)</span></li>
+          <li data-en="1 location" data-es="1 locación">1 location</li>
+          <li data-en="1 creative direction call" data-es="1 llamada de dirección creativa">1 creative direction call</li>
+          <li data-en="Notion preproduction page" data-es="Página de preproducción en Notion">Notion preproduction page</li>
+          <li data-en="Service contract included" data-es="Contrato de servicios incluido">Service contract included</li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book this session" data-es="Reservar sesión">Book this session</a>
+      </div>
+
+      <div class="pcard highlighted">
+        <div class="pcard-glyph">永</div>
+        <div class="pcard-badge" data-en="Most popular" data-es="Más popular">Most popular</div>
+        <div class="pcard-cat" data-en="Single session" data-es="Sesión única">Single session</div>
+        <div class="pcard-name">Brand Growth</div>
+        <div class="pcard-tagline" data-en="Your visual identity, fully built." data-es="Tu identidad visual, completamente construida.">Your visual identity, fully built.</div>
+        <div class="pcard-price">$450</div>
+        <div class="pcard-note" data-en="One-time session" data-es="Sesión única">One-time session</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong data-en="4-hour" data-es="4 horas">4-hour</strong> <span data-en="on-location session" data-es="sesión en locación">on-location session</span></li>
+          <li><strong>18</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li><strong>3 reels</strong> <span data-en="(15–30 sec each)" data-es="(15–30 seg cada uno)">(15–30 sec each)</span></li>
+          <li data-en="2 locations" data-es="2 locaciones">2 locations</li>
+          <li data-en="Unlimited outfit changes" data-es="Cambios de outfit ilimitados">Unlimited outfit changes</li>
+          <li data-en="2 creative direction calls" data-es="2 llamadas de dirección creativa">2 creative direction calls</li>
+          <li data-en="Notion preproduction page" data-es="Página de preproducción en Notion">Notion preproduction page</li>
+          <li data-en="Service contract + model release" data-es="Contrato de servicios + release de modelos">Service contract + model release</li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book this session" data-es="Reservar sesión">Book this session</a>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-glyph">永</div>
+        <div class="pcard-cat" data-en="Monthly retainer · 3-month min" data-es="Retainer mensual · mín 3 meses">Monthly retainer · 3-month min</div>
+        <div class="pcard-name">Brand Partnership</div>
+        <div class="pcard-tagline" data-en="Consistent presence, month after month." data-es="Presencia constante, mes a mes.">Consistent presence, month after month.</div>
+        <div class="pcard-price">$680</div>
+        <div class="pcard-note" data-en="Per month" data-es="Por mes">Per month</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong data-en="2 shoot days/month" data-es="2 días de shoot/mes">2 shoot days/month</strong> <span data-en="(up to 4 hrs each)" data-es="(hasta 4 hrs cada uno)">(up to 4 hrs each)</span></li>
+          <li><strong>18+</strong> <span data-en="edited photos per shoot day" data-es="fotos editadas por día de shoot">edited photos per shoot day</span></li>
+          <li><strong data-en="3 reels per shoot day" data-es="3 reels por día de shoot">3 reels per shoot day</strong></li>
+          <li data-en="Up to 3 locations per session" data-es="Hasta 3 locaciones por sesión">Up to 3 locations per session</li>
+          <li data-en="4 preproduction calls/month" data-es="4 llamadas de preproducción/mes">4 preproduction calls/month</li>
+          <li data-en="Unlimited outfit changes" data-es="Cambios de outfit ilimitados">Unlimited outfit changes</li>
+          <li data-en="Brand strategy included" data-es="Estrategia de marca incluida">Brand strategy included</li>
+          <li data-en="Contracts for client & models" data-es="Contratos para cliente y modelos">Contracts for client & models</li>
+          <li>@yonshoot.raw <span data-en="credit required" data-es="crédito obligatorio">credit required</span></li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Let's talk" data-es="Hablemos">Let's talk</a>
+      </div>
+
+    </div>
+
+    <div class="note-box">
+      <strong data-en="Studio available as add-on:" data-es="Estudio disponible como add-on:">Studio available as add-on:</strong>
+      <span data-en=" studio space is coordinated by YONSHOOT — studio rental fee from $75/hr. Ask when booking." data-es=" el espacio de estudio es coordinado por YONSHOOT — studio fee desde $75/hr. Pregunta al reservar."> studio space is coordinated by YONSHOOT — studio rental fee from $75/hr. Ask when booking.</span>
+    </div>
+  </div>
+
+  <!-- ─── URBANO ─── -->
+  <div class="panel" id="panel-urbano">
+    <div class="panel-head">
+      <div>
+        <div class="panel-eyebrow"><span data-en="02 — Urbano Stories" data-es="02 — Urbano Stories">02 — Urbano Stories</span></div>
+        <div class="panel-title" data-en="Real moments,<br><em>cinematic eye.</em>" data-es="Momentos reales,<br><em>ojo cinematográfico.</em>">Real moments,<br><em>cinematic eye.</em></div>
+        <p class="panel-desc" data-en="Personal photos, portfolio building, small family moments, city lifestyle. The entry point into the YONSHOOT world — no less intentional than any other session." data-es="Fotos personales, portafolio, momentos familiares, lifestyle urbano. La puerta de entrada al mundo YONSHOOT — igual de intencional que cualquier otra sesión.">Personal photos, portfolio building, small family moments, city lifestyle. The entry point into the YONSHOOT world — no less intentional than any other session.</p>
+      </div>
+      <div class="panel-num">02</div>
+    </div>
+
+    <div class="plans-scroll cols-3u">
+
+      <div class="pcard urbano">
+        <div class="urbano-letter">A</div>
+        <div class="pcard-cat" data-en="30 min · 1 person" data-es="30 min · 1 persona">30 min · 1 person</div>
+        <div class="pcard-price">$100</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong>10</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li data-en="Guided posing & natural direction" data-es="Posing guiado y dirección natural">Guided posing & natural direction</li>
+          <li data-en="Location scouting assistance" data-es="Ayuda para elegir la locación perfecta">Location scouting assistance</li>
+          <li data-en="Relaxed, cinematic shooting experience" data-es="Experiencia de shoot relajada y cinematográfica">Relaxed, cinematic shooting experience</li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book" data-es="Reservar">Book</a>
+      </div>
+
+      <div class="pcard urbano">
+        <div class="urbano-letter">B</div>
+        <div class="pcard-cat" data-en="50 min · up to 2 people" data-es="50 min · hasta 2 personas">50 min · up to 2 people</div>
+        <div class="pcard-price">$180</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong>25</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li data-en="1 outfit change" data-es="1 cambio de outfit">1 outfit change</li>
+          <li data-en="Guided posing & natural direction" data-es="Posing guiado y dirección natural">Guided posing & natural direction</li>
+          <li data-en="Location scouting assistance" data-es="Ayuda para elegir la locación perfecta">Location scouting assistance</li>
+          <li data-en="Relaxed, cinematic shooting experience" data-es="Experiencia de shoot relajada y cinematográfica">Relaxed, cinematic shooting experience</li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book" data-es="Reservar">Book</a>
+      </div>
+
+      <div class="pcard urbano">
+        <div class="urbano-letter">C</div>
+        <div class="pcard-cat" data-en="1h 20min · up to 5 people" data-es="1h 20min · hasta 5 personas">1h 20min · up to 5 people</div>
+        <div class="pcard-price">$240</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong>30</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li data-en="Unlimited outfit changes (within session time)" data-es="Cambios de outfit ilimitados (dentro del tiempo)">Unlimited outfit changes (within session time)</li>
+          <li data-en="Guided posing & natural direction" data-es="Posing guiado y dirección natural">Guided posing & natural direction</li>
+          <li data-en="Location scouting assistance" data-es="Ayuda para elegir la locación perfecta">Location scouting assistance</li>
+          <li><span data-en="Optional: add 1 reel 15 sec" data-es="Opcional: agrega 1 reel 15 seg">Optional: add 1 reel 15 sec</span> <strong style="color:var(--am)">+$40</strong></li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book" data-es="Reservar">Book</a>
+      </div>
+
+    </div>
+
+    <div class="note-box">
+      <span data-en="Urbano Stories is your first chapter with YONSHOOT. Every session is photographed with the same cinematic eye as our brand and wedding work — same intention, different scale." data-es="Urbano Stories es tu primer capítulo con YONSHOOT. Cada sesión es fotografiada con el mismo ojo cinematográfico que nuestro trabajo de marca y bodas — misma intención, diferente escala.">Urbano Stories is your first chapter with YONSHOOT. Every session is photographed with the same cinematic eye as our brand and wedding work — same intention, different scale.</span>
+    </div>
+  </div>
+
+  <!-- ─── WEDDING ─── -->
+  <div class="panel" id="panel-wedding">
+    <div class="panel-head">
+      <div>
+        <div class="panel-eyebrow"><span data-en="03 — Wedding & Celebration" data-es="03 — Bodas & Celebración">03 — Wedding & Celebration</span></div>
+        <div class="panel-title" data-en="The moments<br><em>you'll never forget.</em>" data-es="Los momentos<br><em>que nunca olvidarás.</em>">The moments<br><em>you'll never forget.</em></div>
+        <p class="panel-desc" data-en="Love stories told with the depth they deserve. Not just documentation — a visual record of something real, made to last." data-es="Historias de amor contadas con la profundidad que merecen. No solo documentación — un registro visual de algo real, hecho para durar.">Love stories told with the depth they deserve. Not just documentation — a visual record of something real, made to last.</p>
+      </div>
+      <div class="panel-num">03</div>
+    </div>
+
+    <div class="plans-scroll cols-wedding">
+
+      <div class="pcard">
+        <div class="pcard-glyph">永</div>
+        <div class="pcard-cat" data-en="Intimate · 1 hour" data-es="Íntimo · 1 hora">Intimate · 1 hour</div>
+        <div class="pcard-name" data-en="Love Moment" data-es="Love Moment">Love Moment</div>
+        <div class="pcard-tagline" data-en="A single hour. A lifetime of memory." data-es="Una hora. Un recuerdo de por vida.">A single hour. A lifetime of memory.</div>
+        <div class="pcard-price">$250</div>
+        <div class="pcard-note" data-en="1 location" data-es="1 locación">1 location</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong>20+</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li data-en="1 detail reel (15–30 sec)" data-es="1 reel de detalles (15–30 seg)">1 detail reel (15–30 sec)</li>
+          <li data-en="1 creative direction call" data-es="1 llamada de dirección creativa">1 creative direction call</li>
+          <li data-en="Symbolic object photography" data-es="Fotografía de objetos simbólicos">Symbolic object photography</li>
+          <li data-en="Post-edit selection call" data-es="Llamada de selección post-edición">Post-edit selection call</li>
+          <li data-en="Service release contract" data-es="Contrato de release incluido">Service release contract</li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book" data-es="Reservar">Book</a>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-glyph">永</div>
+        <div class="pcard-cat" data-en="Extended · 2 hours · up to 10 people" data-es="Extendido · 2 horas · hasta 10 personas">Extended · 2 hours · up to 10 people</div>
+        <div class="pcard-name" data-en="Love Story" data-es="Love Story">Love Story</div>
+        <div class="pcard-tagline" data-en="The full story, beginning to end." data-es="La historia completa, de principio a fin.">The full story, beginning to end.</div>
+        <div class="pcard-price">$380</div>
+        <div class="pcard-note" data-en="2 locations" data-es="2 locaciones">2 locations</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong>40+</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li data-en="1 detail reel (15–30 sec)" data-es="1 reel de detalles (15–30 seg)">1 detail reel (15–30 sec)</li>
+          <li data-en="1 creative direction call" data-es="1 llamada de dirección creativa">1 creative direction call</li>
+          <li data-en="Symbolic object photography" data-es="Fotografía de objetos simbólicos">Symbolic object photography</li>
+          <li data-en="Post-edit selection call" data-es="Llamada de selección post-edición">Post-edit selection call</li>
+          <li data-en="Service release contract" data-es="Contrato de release incluido">Service release contract</li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book" data-es="Reservar">Book</a>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-glyph">永</div>
+        <div class="pcard-cat" data-en="Ceremony · 4 hours" data-es="Ceremonia · 4 horas">Ceremony · 4 hours</div>
+        <div class="pcard-name" data-en="Promise of Love" data-es="Promise of Love">Promise of Love</div>
+        <div class="pcard-tagline" data-en="Ceremony and portraits, fully covered." data-es="Ceremonia y retratos, completamente cubiertos.">Ceremony and portraits, fully covered.</div>
+        <div class="pcard-price">$650</div>
+        <div class="pcard-note" data-en="Multiple locations" data-es="Múltiples locaciones">Multiple locations</div>
+        <div class="pcard-line"></div>
+        <ul class="pcard-features">
+          <li><strong>80+</strong> <span data-en="edited photos" data-es="fotos editadas">edited photos</span></li>
+          <li data-en="1 summary reel (30–60 sec)" data-es="1 reel resumen (30–60 seg)">1 summary reel (30–60 sec)</li>
+          <li data-en="2 creative direction calls" data-es="2 llamadas de dirección creativa">2 creative direction calls</li>
+          <li data-en="Symbolic object photography" data-es="Fotografía de objetos simbólicos">Symbolic object photography</li>
+          <li data-en="Post-edit selection call" data-es="Llamada de selección post-edición">Post-edit selection call</li>
+          <li data-en="Service release contract" data-es="Contrato de release incluido">Service release contract</li>
+        </ul>
+        <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" target="_blank" data-en="Book" data-es="Reservar">Book</a>
+      </div>
+
+      <!-- SIGNATURE FULL WIDTH -->
+      <div class="pcard plan-full wedding-sig">
+        <div class="pcard-glyph">永</div>
+        <div class="pcard-badge" data-en="Signature" data-es="Signature">Signature</div>
+        <div>
+          <div class="pcard-cat" data-en="Full Day · 6 hours · ceremony + celebration" data-es="Día Completo · 6 horas · ceremonia + celebración">Full Day · 6 hours · ceremony + celebration</div>
+          <div class="pcard-name" data-en="Vow of Love" data-es="Vow of Love">Vow of Love</div>
+          <div class="pcard-tagline" data-en="Your most important day, held with care." data-es="Tu día más importante, sostenido con cuidado.">Your most important day, held with care.</div>
+          <div class="pcard-price">$950</div>
+          <div class="pcard-note" data-en="Multiple locations + complimentary pre-wedding session" data-es="Múltiples locaciones + sesión pre-boda de cortesía">Multiple locations + complimentary pre-wedding session</div>
+          <div class="pcard-line"></div>
+          <ul class="pcard-features">
+            <li><strong>150</strong> <span data-en="curated, edited photos — quality over volume" data-es="fotos curadas y editadas — calidad sobre volumen">curated, edited photos — quality over volume</span></li>
+            <li data-en="1 summary reel (30–60 sec)" data-es="1 reel resumen (30–60 seg)">1 summary reel (30–60 sec)</li>
+            <li data-en="2 creative direction calls" data-es="2 llamadas de dirección creativa">2 creative direction calls</li>
+            <li data-en="Symbolic object & detail photography" data-es="Fotografía de objetos simbólicos y detalles">Symbolic object & detail photography</li>
+            <li data-en="Post-edit selection call" data-es="Llamada de selección post-edición">Post-edit selection call</li>
+            <li data-en="Service release contract" data-es="Contrato de release incluido">Service release contract</li>
+          </ul>
+          <a href="https://instagram.com/yonshoot.raw" class="pcard-cta" style="max-width:260px;" target="_blank" data-en="Book this experience" data-es="Reservar esta experiencia">Book this experience</a>
+        </div>
+        <div>
+          <div style="padding:28px;background:rgba(137,49,162,0.08);border-left:2px solid var(--am);margin-bottom:28px;">
+            <p style="font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--cdim);line-height:1.8;" data-en='"150 photographs, each one chosen. Not a drive full of images you'll never open — a collection you'll return to for the rest of your life."' data-es='"150 fotografías, cada una elegida. No un disco lleno de imágenes que nunca abrirás — una colección a la que volverás el resto de tu vida."'>"150 photographs, each one chosen. Not a drive full of images you'll never open — a collection you'll return to for the rest of your life."</p>
+          </div>
+          <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cdim);margin-bottom:12px;font-family:'Unbounded',sans-serif;" data-en="Included complimentary" data-es="Incluido de cortesía">Included complimentary</div>
+          <p style="font-size:13px;color:var(--cdim);line-height:1.8;" data-en="Pre-Wedding Session — scheduled separately before your wedding day. Your comfort in front of the camera, built before the day that matters most." data-es="Sesión Pre-Boda — programada por separado antes del día de tu boda. Tu comodidad frente a la cámara, construida antes del día más importante.">Pre-Wedding Session — scheduled separately before your wedding day. Your comfort in front of the camera, built before the day that matters most.</p>
+          <div style="margin-top:20px;font-size:12px;color:var(--cdim);" data-en="Extra hour: +$150/hr" data-es="Hora extra: +$150/hr">Extra hour: +$150/hr</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── ADD-ONS ─── -->
+  <div class="panel" id="panel-addons">
+    <div class="panel-head">
+      <div>
+        <div class="panel-eyebrow"><span data-en="04 — Add-ons & Extras" data-es="04 — Extras">04 — Add-ons & Extras</span></div>
+        <div class="panel-title" data-en="Build your<br><em>custom session.</em>" data-es="Construye tu<br><em>sesión a medida.</em>">Build your<br><em>custom session.</em></div>
+        <p class="panel-desc" data-en="Every add-on is priced clearly. No surprises — just options." data-es="Cada extra tiene un precio claro. Sin sorpresas — solo opciones.">Every add-on is priced clearly. No surprises — just options.</p>
+      </div>
+      <div class="panel-num">04</div>
+    </div>
+
+    <div class="addons-wrap">
+
+      <div class="addon-group-title" data-en="Time & Coverage" data-es="Tiempo & Cobertura">Time & Coverage</div>
+      <div class="addon-grid">
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Additional hour — Photo + Video" data-es="Hora adicional — Foto + Video">Additional hour — Photo + Video</div>
+          <div class="addon-price">$150</div>
+          <div class="addon-sub" data-en="Shoot time only" data-es="Solo tiempo de shoot">Shoot time only</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Additional hour — Photo or Video only" data-es="Hora adicional — Solo foto o video">Additional hour — Photo or Video only</div>
+          <div class="addon-price">$100</div>
+          <div class="addon-sub" data-en="Shoot time only" data-es="Solo tiempo de shoot">Shoot time only</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Extra location — same shoot day" data-es="Locación extra — mismo día de shoot">Extra location — same shoot day</div>
+          <div class="addon-price">$50</div>
+          <div class="addon-sub" data-en="Within Jacksonville" data-es="Dentro de Jacksonville">Within Jacksonville</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Travel beyond 15 miles" data-es="Viaje más de 15 millas">Travel beyond 15 miles</div>
+          <div class="addon-price">$0.99<span style="font-size:15px;font-weight:400">/mi</span></div>
+          <div class="addon-sub" data-en="After mile 15" data-es="A partir de la milla 15">After mile 15</div>
+        </div>
+      </div>
+
+      <div class="addon-group-title" data-en="Deliverables" data-es="Entregables">Deliverables</div>
+      <div class="addon-grid">
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Additional edited photo" data-es="Foto editada adicional">Additional edited photo</div>
+          <div class="addon-price">$15</div>
+          <div class="addon-sub" data-en="$12/photo if 10+" data-es="$12/foto si son 10+">$12/photo if 10+</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Additional reel — 15–30 sec" data-es="Reel adicional — 15–30 seg">Additional reel — 15–30 sec</div>
+          <div class="addon-price">$70</div>
+          <div class="addon-sub" data-en="Footage from same session" data-es="Footage de la misma sesión">Footage from same session</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Additional reel — 30–60 sec" data-es="Reel adicional — 30–60 seg">Additional reel — 30–60 sec</div>
+          <div class="addon-price">$90</div>
+          <div class="addon-sub" data-en="Extended edit" data-es="Edición extendida">Extended edit</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Full video — 1 to 3 minutes" data-es="Video completo — 1 a 3 minutos">Full video — 1 to 3 minutes</div>
+          <div class="addon-price">$220</div>
+          <div class="addon-sub" data-en="Color grade + audio mix" data-es="Color grade + audio mix">Color grade + audio mix</div>
+        </div>
+      </div>
+
+      <div class="addon-group-title" data-en="Priority & Collabs" data-es="Prioridad & Collabs">Priority & Collabs</div>
+      <div class="addon-grid">
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Express delivery — 48h turnaround" data-es="Entrega express — 48 horas">Express delivery — 48h turnaround</div>
+          <div class="addon-price">+$50</div>
+          <div class="addon-sub" data-en="Per deliverable" data-es="Por entregable">Per deliverable</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Brand collab — with active retainer" data-es="Brand collab — con retainer activo">Brand collab — with active retainer</div>
+          <div class="addon-price">$100</div>
+          <div class="addon-sub" data-en="Max 6h recording" data-es="Máx 6h de grabación">Max 6h recording</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Brand collab — no retainer" data-es="Brand collab — sin retainer">Brand collab — no retainer</div>
+          <div class="addon-price">$150</div>
+          <div class="addon-sub" data-en="Max 6h recording" data-es="Máx 6h de grabación">Max 6h recording</div>
+        </div>
+        <div class="addon-cell">
+          <div class="addon-label" data-en="Extra person — Urbano sessions" data-es="Persona extra — sesiones Urbano">Extra person — Urbano sessions</div>
+          <div class="addon-price">$30</div>
+          <div class="addon-sub" data-en="Per additional person" data-es="Por persona adicional">Per additional person</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── POLICIES ─── -->
+  <div class="panel" id="panel-policies">
+    <div class="panel-head">
+      <div>
+        <div class="panel-eyebrow"><span data-en="05 — Policies" data-es="05 — Políticas">05 — Policies</span></div>
+        <div class="panel-title" data-en="Clear terms,<br><em>no surprises.</em>" data-es="Términos claros,<br><em>sin sorpresas.</em>">Clear terms,<br><em>no surprises.</em></div>
+        <p class="panel-desc" data-en="Everything you need to know before we work together." data-es="Todo lo que necesitas saber antes de trabajar juntas.">Everything you need to know before we work together.</p>
+      </div>
+      <div class="panel-num">05</div>
+    </div>
+
+    <div class="policies-wrap">
+      <div class="policy-grid">
+
+        <div class="policy-block">
+          <div class="policy-title" data-en="Payment" data-es="Pago">Payment</div>
+          <ul class="policy-list">
+            <li data-en="30% non-refundable deposit to confirm your date" data-es="Abono del 30% no reembolsable para confirmar tu fecha">30% non-refundable deposit to confirm your date</li>
+            <li data-en="Remaining 70% at the start or end of shoot day" data-es="70% restante al iniciar o finalizar el día de shoot">Remaining 70% at the start or end of shoot day</li>
+            <li data-en="Prices fixed for 3 months from booking date" data-es="Precios fijos por 3 meses desde la fecha de reserva">Prices fixed for 3 months from booking date</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <div class="policy-title" data-en="Rescheduling" data-es="Reagendamiento">Rescheduling</div>
+          <ul class="policy-list">
+            <li data-en="15+ days notice — deposit transfers to new date" data-es="15+ días de aviso — el abono se transfiere a la nueva fecha">15+ days notice — deposit transfers to new date</li>
+            <li data-en="Under 48 hours — deposit forfeited, new 30% required" data-es="Menos de 48 horas — abono se pierde, nuevo 30% requerido">Under 48 hours — deposit forfeited, new 30% required</li>
+            <li data-en="Between both — evaluated case by case" data-es="Entre ambos — evaluado caso a caso">Between both — evaluated case by case</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <div class="policy-title" data-en="Delivery" data-es="Entrega">Delivery</div>
+          <ul class="policy-list">
+            <li data-en="Sneak peek within 24–48h via DM" data-es="Sneak peek en 24–48h por DM">Sneak peek within 24–48h via DM</li>
+            <li data-en="Photos delivered within 2 weeks" data-es="Fotos entregadas en máximo 2 semanas">Photos delivered within 2 weeks</li>
+            <li data-en="Reels delivered within 2 weeks" data-es="Reels entregados en máximo 2 semanas">Reels delivered within 2 weeks</li>
+            <li data-en="Full video delivered within 6 weeks" data-es="Video completo entregado en máximo 6 semanas">Full video delivered within 6 weeks</li>
+            <li data-en="Express: +$50/deliverable, 48h turnaround" data-es="Express: +$50/entregable, en 48 horas">Express: +$50/deliverable, 48h turnaround</li>
+            <li data-en="Files via WeTransfer — link active 3 days" data-es="Archivos por WeTransfer — link activo 3 días">Files via WeTransfer — link active 3 days</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <div class="policy-title" data-en="Revisions" data-es="Revisiones">Revisions</div>
+          <ul class="policy-list">
+            <li data-en="Photos: unlimited revisions within original brief" data-es="Fotos: revisiones ilimitadas dentro del brief original">Photos: unlimited revisions within original brief</li>
+            <li data-en="Video & reels: 2 revision rounds included" data-es="Video y reels: 2 rondas de revisión incluidas">Video & reels: 2 revision rounds included</li>
+            <li data-en="Additional video revision round: $35 each" data-es="Ronda adicional de revisión de video: $35 c/u">Additional video revision round: $35 each</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <div class="policy-title" data-en="Usage Rights" data-es="Derechos de Uso">Usage Rights</div>
+          <ul class="policy-list">
+            <li data-en="Shared usage — client and YONSHOOT" data-es="Uso compartido — cliente y YONSHOOT">Shared usage — client and YONSHOOT</li>
+            <li data-en="@yonshoot.raw credit required on all publications" data-es="Crédito @yonshoot.raw obligatorio en todas las publicaciones">@yonshoot.raw credit required on all publications</li>
+            <li data-en="Paid third-party advertising requires prior written agreement" data-es="Publicidad pagada de terceros requiere acuerdo previo por escrito">Paid third-party advertising requires prior written agreement</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <div class="policy-title" data-en="Always included" data-es="Siempre incluido">Always included</div>
+          <ul class="policy-list">
+            <li data-en="Professional lighting on every session" data-es="Iluminación profesional en cada sesión">Professional lighting on every session</li>
+            <li data-en="Creative direction and visual strategy" data-es="Dirección creativa y estrategia visual">Creative direction and visual strategy</li>
+            <li data-en="Notion preproduction page + session calendar" data-es="Página de preproducción en Notion + calendario de sesión">Notion preproduction page + session calendar</li>
+            <li data-en="Service contract and model release (when applicable)" data-es="Contrato de servicios y release de modelos (cuando aplique)">Service contract and model release (when applicable)</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- end panels -->
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">YONSHOOT</div>
+    <div class="footer-tagline">Narraciones Eternas.</div>
+  </div>
+  <div class="footer-center">
+    <span class="footer-mark">永叙</span>
+    <span class="footer-sig">— Val</span>
+  </div>
+  <div class="footer-right">
+    Jacksonville, FL<br>
+    <a href="https://instagram.com/yonshoot.raw" target="_blank">@yonshoot.raw</a><br>
+    © 2026 YONSHOOT
+  </div>
+</footer>
+
+<script>
+// ─── PANEL NAV ───
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  // smooth scroll to nav
+  document.querySelector('.cat-nav').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ─── BILINGUAL ───
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (!val) return;
+    // if contains html tags
+    if (val.includes('<')) {
+      el.innerHTML = val;
+    } else {
+      el.textContent = val;
+    }
+  });
+
+  // handle panel-title separately (innerHTML with em tags)
+  document.querySelectorAll('.panel-title[data-en], .hero-h1[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) el.innerHTML = val;
+  });
+}
+
+// ─── HERO H1 doesn't have data attrs on wrapper, handled inline ───
+// panel-title innerHTML swap — already covered
+
+// ─── SUBTLE PARALLAX on hero watermark ───
+document.addEventListener('mousemove', e => {
+  const wm = document.querySelector('.hero-watermark');
+  if (!wm) return;
+  const x = (e.clientX / window.innerWidth - 0.5) * 18;
+  const y = (e.clientY / window.innerHeight - 0.5) * 10;
+  wm.style.transform = `translateY(calc(-50% + ${y}px)) rotate(90deg) translateX(${x}px)`;
+});
+</script>
+</body>
+</html>
